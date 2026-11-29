@@ -10,22 +10,27 @@ export const profile = {
     'https://www.credly.com/badges/d1bad89a-1f8d-47b2-b2f5-48e40f72a971/public_url',
 }
 
+export const projectGroups = ['cloud', 'devops', 'software', 'ai'] as const
+export type ProjectGroup = (typeof projectGroups)[number]
+
 export interface Project {
   id: string
   title: string
-  category: string
+  group: ProjectGroup
+  kind: 'professional' | 'lab' | 'personal' | 'research' | 'challenge'
   description: string
   problem: string
   stack: string[]
   highlights: string[]
-  year: string
-  featured?: boolean
+  year?: string
   githubUrl?: string
   articleUrl?: string
   context: string
   contribution: string
   outcome: string
-  visual: 'janus' | 'fraud' | 'research' | 'finance' | 'other'
+  flow: string
+  competencies: string[]
+  visual?: 'janus' | 'fraud' | 'research' | 'finance'
 }
 
 export const projects: Project[] = [
@@ -33,10 +38,15 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/Gnichet5/Niche',
     id: 'janus',
     title: 'Janus',
-    category: 'Assistente com IA',
-    year: 'Projeto pessoal',
-    featured: true,
+    group: 'ai',
+    kind: 'personal',
     visual: 'janus',
+    flow: 'Interface Next.js → runtime Python → recuperação de contexto no ChromaDB e integração de ferramentas pela API Gemini.',
+    competencies: [
+      'Integração de APIs',
+      'Recuperação de contexto',
+      'Arquitetura modular',
+    ],
     description:
       'Um assistente pessoal modular que conecta conversas, memória de longo prazo e ferramentas.',
     problem:
@@ -57,10 +67,16 @@ export const projects: Project[] = [
   {
     id: 'deteccao-de-fraudes',
     title: 'Detecção de fraudes',
-    category: 'Machine learning · TCC',
+    group: 'ai',
+    kind: 'research',
     year: '2025',
-    featured: true,
     visual: 'fraud',
+    flow: 'Dados de transações → preparação e balanceamento de treino → comparação e ajuste de modelos → API FastAPI → interface React.',
+    competencies: [
+      'Aprendizado supervisionado',
+      'Avaliação de dados desbalanceados',
+      'Integração de modelos com APIs',
+    ],
     description:
       'Da análise de transações desbalanceadas a uma aplicação web para classificação de fraudes.',
     problem:
@@ -82,10 +98,16 @@ export const projects: Project[] = [
   {
     id: 'siintec',
     title: 'Otimização de agentes DRL',
-    category: 'Pesquisa premiada',
+    group: 'ai',
+    kind: 'research',
     year: '2025 — 2026',
-    featured: true,
     visual: 'research',
+    flow: 'Ambiente de simulação → treinamento dos agentes → comparação de técnicas de otimização e tempo de treinamento.',
+    competencies: [
+      'Pesquisa experimental',
+      'Aprendizado por reforço',
+      'Análise de desempenho',
+    ],
     description:
       'Pesquisa sobre escalabilidade e tempo de treinamento em processos industriais estocásticos.',
     problem:
@@ -108,10 +130,16 @@ export const projects: Project[] = [
   {
     id: 'compras-programadas',
     title: 'Compras programadas',
-    category: 'Full stack · Desafio técnico',
+    group: 'software',
+    kind: 'challenge',
     year: '2026',
-    featured: true,
     visual: 'finance',
+    flow: 'Interfaces Next.js → API .NET 8 → regras de compra e rateio → persistência no MySQL → consulta da carteira.',
+    competencies: [
+      'Desenvolvimento full stack',
+      'Modelagem de regras de negócio',
+      'Persistência relacional',
+    ],
     description:
       'Regras de investimento, rateio de ativos e acompanhamento de carteira em uma aplicação full stack.',
     problem:
@@ -172,36 +200,40 @@ export const experiments = [
 
 export const skillsData = [
   {
-    title: 'Sistemas e interfaces',
+    title: { pt: 'Cloud e automação', en: 'Cloud and automation' },
+    skills: [
+      'AWS EC2 / VPC',
+      'AWS IAM / Systems Manager',
+      'AWS CloudFormation / YAML',
+      'Python / Selenium',
+      'Git / GitHub',
+      'Docker',
+      'Vercel',
+    ],
+  },
+  {
+    title: { pt: 'Sistemas e integração', en: 'Systems and integration' },
     skills: [
       'PHP / Laravel',
       'Vue.js / Inertia.js',
       'React / Next.js',
-      'TypeScript',
+      'JavaScript / TypeScript',
+      'PostgreSQL / MySQL',
+      'FastAPI / REST',
+      'WebSocket',
       'C# / .NET',
       'Material UI',
     ],
   },
   {
-    title: 'IA e dados',
+    title: { pt: 'IA e dados', en: 'AI and data' },
     skills: [
-      'Python',
+      'PyTorch',
       'Scikit-learn',
       'LightGBM / XGBoost',
       'Optuna',
       'ChromaDB',
       'Gemini API',
-    ],
-  },
-  {
-    title: 'Integração e entrega',
-    skills: [
-      'PostgreSQL / MySQL',
-      'FastAPI / REST',
-      'Git / GitHub',
-      'Docker',
-      'Vercel',
-      'WebSocket',
     ],
   },
 ]

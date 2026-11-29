@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { profile } from '@/lib/constants'
-import { getProjects, getExperiments } from '@/lib/content'
+import { getProjectGroups, getExperiments } from '@/lib/content'
 import { copy } from '@/lib/copy'
 import type { Locale } from '@/lib/i18n'
 import ProjectCard from '@/components/ui/ProjectCard'
@@ -21,16 +21,20 @@ export default function Projects({ locale }: { locale: Locale }) {
           </div>
           <p>{c.intro}</p>
         </div>
-        <div className="projects-grid">
-          {getProjects(locale).map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              locale={locale}
-            />
-          ))}
-        </div>
+        {getProjectGroups(locale).map(({ group, projects }) => (
+          <section className="project-group" key={group}>
+            <h3>{c.groups[group]}</h3>
+            <div className="projects-grid">
+              {projects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  locale={locale}
+                />
+              ))}
+            </div>
+          </section>
+        ))}
         <details className="experiments">
           <summary>
             {c.other}

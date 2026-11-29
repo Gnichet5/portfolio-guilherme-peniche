@@ -37,9 +37,9 @@ export default function Experience({ locale }: { locale: Locale }) {
             strokeWidth={1}
           />
           <div className="experience-stack">
-            Laravel · Vue.js · Inertia.js
+            PHP · Laravel · Vue.js · Inertia.js
             <br />
-            React · Next.js · PostgreSQL · MySQL
+            Python · Selenium · PostgreSQL · MySQL
           </div>
         </div>
         <div className="experience-grid">

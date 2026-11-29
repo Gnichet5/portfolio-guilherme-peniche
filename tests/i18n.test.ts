@@ -86,10 +86,17 @@ test('entry redirect honors cookie, preserves query, and never overrides explici
 test('translations retain project identities and source links', () => {
   const pt = getProjects('pt')
   const en = getProjects('en')
+  assert.deepEqual(
+    pt.map(({ id }) => id).sort(),
+    Object.keys(projectSlugs).sort(),
+  )
   assert.equal(en.length, pt.length)
   for (const [index, project] of en.entries()) {
     assert.equal(project.id, pt[index].id)
     assert.equal(project.githubUrl, pt[index].githubUrl)
+    assert.equal(project.kind, pt[index].kind)
+    assert.equal(project.group, pt[index].group)
+    assert.notEqual(project.flow, pt[index].flow)
     assert.notEqual(project.description, pt[index].description)
     assert.ok(project.contribution.length > 30)
   }
@@ -97,7 +104,10 @@ test('translations retain project identities and source links', () => {
 })
 test('sitemap includes both languages and reciprocal alternates for all pages', () => {
   const entries = sitemap()
-  assert.equal(entries.length, 12)
+  assert.equal(
+    entries.length,
+    (Object.keys(projectSlugs).length + 2) * locales.length,
+  )
   for (const entry of entries) {
     assert.ok(entry.alternates?.languages?.['pt-BR'])
     assert.ok(entry.alternates?.languages?.en)

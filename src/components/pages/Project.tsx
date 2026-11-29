@@ -11,7 +11,7 @@ export default function ProjectPage({
   locale: Locale
   project: Project
 }) {
-  const c = copy[locale].case
+  const { case: c, projects } = copy[locale]
   return (
     <main id="main-content" className="case-page section-shell">
       <Link href={`${localizedPath(locale)}#projects`} className="text-link">
@@ -20,12 +20,20 @@ export default function ProjectPage({
       </Link>
       <div className="case-heading">
         <p className="eyebrow">
-          {project.category} / {project.year}
+          {[
+            projects.groups[project.group],
+            projects.kinds[project.kind],
+            project.year,
+          ]
+            .filter(Boolean)
+            .join(' / ')}
         </p>
         <h1>{project.title}</h1>
         <p>{project.description}</p>
       </div>
-      <ProjectVisual visual={project.visual} locale={locale} />
+      {project.visual && (
+        <ProjectVisual visual={project.visual} locale={locale} />
+      )}
       <div className="case-grid">
         <aside>
           <h2>{c.technologies}</h2>
@@ -34,28 +42,30 @@ export default function ProjectPage({
               <span key={tech}>{tech}</span>
             ))}
           </div>
-          <div className="case-actions">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                className="button button-primary"
-                target="_blank"
-                rel="noreferrer"
-              >
-                {c.repository} <ArrowUpRight size={16} />
-              </a>
-            )}
-            {project.articleUrl && (
-              <a
-                href={project.articleUrl}
-                className="text-link"
-                target="_blank"
-                rel="noreferrer"
-              >
-                {c.publication} <ArrowUpRight size={16} />
-              </a>
-            )}
-          </div>
+          {(project.githubUrl || project.articleUrl) && (
+            <div className="case-actions">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  className="button button-primary"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {c.repository} <ArrowUpRight size={16} />
+                </a>
+              )}
+              {project.articleUrl && (
+                <a
+                  href={project.articleUrl}
+                  className="text-link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {c.publication} <ArrowUpRight size={16} />
+                </a>
+              )}
+            </div>
+          )}
         </aside>
         <div className="case-copy">
           <section>
@@ -71,6 +81,10 @@ export default function ProjectPage({
             <p>{project.contribution}</p>
           </section>
           <section>
+            <h2>{c.flow}</h2>
+            <p>{project.flow}</p>
+          </section>
+          <section>
             <h2>{c.developed}</h2>
             <ul>
               {project.highlights.map((item) => (
@@ -81,6 +95,14 @@ export default function ProjectPage({
           <section>
             <h2>{c.outcome}</h2>
             <p>{project.outcome}</p>
+          </section>
+          <section>
+            <h2>{c.competencies}</h2>
+            <ul>
+              {project.competencies.map((competency) => (
+                <li key={competency}>{competency}</li>
+              ))}
+            </ul>
           </section>
         </div>
       </div>

@@ -1,6 +1,6 @@
 # Portfólio — Guilherme Peniche
 
-Next.js 16, React 19 e TypeScript. A página apresenta experiência na SERIN, projetos selecionados, pesquisa, tecnologias e contato. Cada projeto tem uma página própria; `/curriculo` tem uma versão para impressão e PDF pelo navegador.
+Next.js 16, React 19 e TypeScript. A página apresenta experiência na SERIN, laboratórios de AWS e confiabilidade, projetos de automação, software e pesquisa em IA. Cada projeto tem uma página própria; `/curriculo` tem uma versão para impressão e PDF pelo navegador.
 
 ## Desenvolvimento
 
@@ -17,7 +17,8 @@ npm run build
 
 ## Conteúdo
 
-- `src/lib/constants.ts`: perfil, links, projetos e tecnologias.
+- `src/lib/constants.ts`: perfil, links, projetos anteriores em português e tecnologias.
+- `src/lib/case-studies.ts`: laboratórios e estudos de caso profissionais em português e inglês.
 - `src/components/sections/Experience.tsx`: experiência profissional.
 - `src/components/sections/Skills.tsx`: estudos em cloud.
 - `src/components/pages/Resume.tsx`: currículo resumido; manter consistente com o perfil.
@@ -47,7 +48,7 @@ O código está nesta pasta (`home/claude/portfolio-guilherme-clean` dentro da p
 - `.next`, `.env.local` e `node_modules` não devem ser versionados.
 - A URL canônica está em `profile.site`; altere-a caso adote domínio próprio.
 
-O build gera sitemap, robots, imagem Open Graph e as quatro páginas de projetos. O layout respeita preferência por movimento reduzido e não depende de WebGL ou JavaScript para revelar conteúdo.
+O build gera sitemap, robots, imagem Open Graph e as páginas localizadas dos projetos. O layout respeita preferência por movimento reduzido e não depende de WebGL ou JavaScript para revelar conteúdo.
 
 ## Idiomas (português e inglês)
 
@@ -56,7 +57,7 @@ O build gera sitemap, robots, imagem Open Graph e as quatro páginas de projetos
 - O seletor PT/EN salva a escolha por um ano e mantém a página equivalente, parâmetros da URL e âncora. Funciona também em projetos e currículo. Sem cookies, os links explícitos continuam funcionando.
 - Para candidaturas internacionais, compartilhe `/en` ou `/en/resume`.
 - As páginas são geradas estaticamente para cada idioma, com `html lang`, canonical, hreflang, sitemap e imagem Open Graph localizados.
-- `src/lib/copy.ts`: textos da interface e currículo. `src/lib/content.ts`: projetos em inglês. `src/lib/constants.ts`: dados originais em português e links comuns.
+- `src/lib/copy.ts`: textos da interface e currículo. `src/lib/content.ts`: traduções dos projetos anteriores e agrupamento do portfólio. `src/lib/constants.ts`: dados originais em português e links comuns.
 - `src/lib/i18n.ts`: mapeamento de rotas e negociação de idioma. `src/proxy.ts`: redirecionamento dos endereços sem idioma.
 - Mensagens da API de contato acompanham o idioma do formulário; o conteúdo escrito pelo visitante é preservado.
 - Novas traduções devem manter títulos, responsabilidades, certificações e resultados fiéis ao conteúdo do titular.

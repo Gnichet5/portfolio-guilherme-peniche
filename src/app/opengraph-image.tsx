@@ -1,6 +1,8 @@
 import { ImageResponse } from 'next/og'
-export const alt =
-  'Guilherme Peniche — Desenvolvedor Full Stack com atuação em IA aplicada'
+import { copy } from '@/lib/copy'
+
+const c = copy.pt
+export const alt = c.seo.title
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 export default function OpenGraphImage() {
@@ -34,7 +36,7 @@ export default function OpenGraphImage() {
           Guilherme Peniche.
         </div>
         <div style={{ fontSize: 36, marginTop: 20, color: '#686a76' }}>
-          Desenvolvimento Full Stack & IA aplicada
+          {c.seo.imageRole}
         </div>
       </div>
       <div
@@ -45,7 +47,7 @@ export default function OpenGraphImage() {
           paddingTop: 25,
         }}
       >
-        Sistemas corporativos · Inteligência artificial · Pesquisa
+        {c.seo.imageFooter}
       </div>
     </div>,
     size,

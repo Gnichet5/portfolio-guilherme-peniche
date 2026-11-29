@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { profile } from '@/lib/constants'
-import { getProjects, getSkills } from '@/lib/content'
+import { getProjectGroups, getSkills } from '@/lib/content'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { copy } from '@/lib/copy'
 import PrintButton from '@/components/ui/PrintButton'
 export default function Resume({ locale }: { locale: Locale }) {
-  const c = copy[locale].resume
+  const { resume: c, projects: projectCopy } = copy[locale]
   return (
     <main id="main-content" className="resume section-shell">
       <div className="resume-top">
@@ -42,15 +42,30 @@ export default function Resume({ locale }: { locale: Locale }) {
       </section>
       <section>
         <h2>{c.projects}</h2>
-        {getProjects(locale).map((project) => (
-          <div key={project.id} className="resume-project">
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-            {project.githubUrl && (
-              <a href={project.githubUrl}>
-                {project.githubUrl.replace('https://', '')}
-              </a>
-            )}
+        {getProjectGroups(locale).map(({ group, projects }) => (
+          <div className="resume-project-group" key={group}>
+            <h3>{projectCopy.groups[group]}</h3>
+            {projects.map((project) => (
+              <div key={project.id} className="resume-project">
+                <h4>
+                  <Link
+                    href={localizedPath(locale, {
+                      kind: 'project',
+                      id: project.id,
+                    })}
+                  >
+                    {project.title}
+                  </Link>
+                </h4>
+                <p className="resume-date">{projectCopy.kinds[project.kind]}</p>
+                <p>{project.description}</p>
+                {project.githubUrl && (
+                  <a className="resume-project-source" href={project.githubUrl}>
+                    {project.githubUrl.replace('https://', '')}
+                  </a>
+                )}
+              </div>
+            ))}
           </div>
         ))}
         <p>

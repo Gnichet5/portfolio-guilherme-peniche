@@ -5,6 +5,24 @@ export function isLocale(value: unknown): value is Locale {
   return value === 'pt' || value === 'en'
 }
 export const projectSlugs: Record<string, Record<Locale, string>> = {
+  'aws-ec2': { pt: 'aws-ec2', en: 'aws-ec2' },
+  'aws-cloudformation': { pt: 'aws-cloudformation', en: 'aws-cloudformation' },
+  'automacao-relatorios-pdf': {
+    pt: 'automacao-relatorios-pdf',
+    en: 'pdf-report-automation',
+  },
+  'rollback-compatibilidade': {
+    pt: 'rollback-compatibilidade',
+    en: 'rollback-data-compatibility',
+  },
+  'automacao-python-vm': {
+    pt: 'automacao-python-vm',
+    en: 'python-vm-automation',
+  },
+  'implantacao-aplicacoes-web': {
+    pt: 'implantacao-aplicacoes-web',
+    en: 'web-application-deployment',
+  },
   janus: { pt: 'janus', en: 'janus' },
   'deteccao-de-fraudes': { pt: 'deteccao-de-fraudes', en: 'fraud-detection' },
   siintec: { pt: 'siintec', en: 'drl-optimization' },

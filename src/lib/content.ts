@@ -1,21 +1,33 @@
-import { projects, experiments, skillsData, type Project } from './constants'
+import {
+  projects,
+  experiments,
+  skillsData,
+  projectGroups,
+  type Project,
+} from './constants'
+import { getCaseStudies } from './case-studies'
 import type { Locale } from './i18n'
 type ProjectTranslation = Pick<
   Project,
   | 'title'
-  | 'category'
   | 'description'
   | 'problem'
   | 'highlights'
   | 'context'
   | 'contribution'
   | 'outcome'
-> & { year?: string }
+  | 'flow'
+  | 'competencies'
+>
 const englishProjects: Record<string, ProjectTranslation> = {
   janus: {
     title: 'Janus',
-    category: 'AI assistant',
-    year: 'Personal project',
+    flow: 'Next.js interface → Python runtime → context retrieval from ChromaDB and tool integration through the Gemini API.',
+    competencies: [
+      'API integration',
+      'Context retrieval',
+      'Modular architecture',
+    ],
     description:
       'A modular personal assistant connecting conversations, long-term memory and tools.',
     problem:
@@ -34,7 +46,12 @@ const englishProjects: Record<string, ProjectTranslation> = {
   },
   'deteccao-de-fraudes': {
     title: 'Credit card fraud detection',
-    category: 'Machine learning · Undergraduate thesis',
+    flow: 'Transaction data → preparation and training data balancing → model comparison and tuning → FastAPI → React interface.',
+    competencies: [
+      'Supervised learning',
+      'Evaluation on imbalanced data',
+      'Model and API integration',
+    ],
     description:
       'From imbalanced transaction data to a web application for fraud classification.',
     problem:
@@ -53,7 +70,12 @@ const englishProjects: Record<string, ProjectTranslation> = {
   },
   siintec: {
     title: 'DRL agent optimization',
-    category: 'Award-winning research',
+    flow: 'Simulation environment → agent training → comparison of optimization techniques and training time.',
+    competencies: [
+      'Experimental research',
+      'Reinforcement learning',
+      'Performance analysis',
+    ],
     description:
       'Research into scalability and training time in stochastic industrial processes.',
     problem:
@@ -72,7 +94,12 @@ const englishProjects: Record<string, ProjectTranslation> = {
   },
   'compras-programadas': {
     title: 'Recurring investments',
-    category: 'Full stack · Coding challenge',
+    flow: 'Next.js interfaces → .NET 8 API → purchase and allocation rules → MySQL persistence → portfolio review.',
+    competencies: [
+      'Full stack development',
+      'Business rule modeling',
+      'Relational persistence',
+    ],
     description:
       'Investment rules, asset allocation and portfolio tracking in a full stack application.',
     problem:
@@ -122,13 +149,22 @@ const englishExperiments = [
       'A collaborative incident management project using React, Spring Boot, PostgreSQL and WebSocket.',
   },
 ]
+export function getProjectGroups(locale: Locale) {
+  const existingProjects =
+    locale === 'pt'
+      ? projects
+      : projects.map((project) => ({
+          ...project,
+          ...englishProjects[project.id],
+        }))
+  const allProjects = [...getCaseStudies(locale), ...existingProjects]
+  return projectGroups.map((group) => ({
+    group,
+    projects: allProjects.filter((project) => project.group === group),
+  }))
+}
 export function getProjects(locale: Locale): Project[] {
-  return locale === 'pt'
-    ? projects
-    : projects.map((project) => ({
-        ...project,
-        ...englishProjects[project.id],
-      }))
+  return getProjectGroups(locale).flatMap(({ projects }) => projects)
 }
 export function getExperiments(locale: Locale) {
   return locale === 'pt'
@@ -139,13 +175,5 @@ export function getExperiments(locale: Locale) {
       }))
 }
 export function getSkills(locale: Locale) {
-  return skillsData.map((group, index) => ({
-    ...group,
-    title:
-      locale === 'pt'
-        ? group.title
-        : ['Systems and interfaces', 'AI and data', 'Integration and delivery'][
-            index
-          ],
-  }))
+  return skillsData.map((group) => ({ ...group, title: group.title[locale] }))
 }

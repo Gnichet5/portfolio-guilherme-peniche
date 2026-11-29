@@ -71,9 +71,9 @@ export default function Hero({ locale }: { locale: Locale }) {
           <ArrowUpRight size={32} strokeWidth={1} />
         </div>
         <div className="board-tags">
-          <span>Full Stack</span>
-          <span>{c.ai}</span>
-          <span>AWS Cloud Practitioner</span>
+          <span>Cloud &amp; DevOps</span>
+          <span>{c.software}</span>
+          <span>AWS Certified Cloud Practitioner</span>
         </div>
       </div>
       <div className="hero-foot">

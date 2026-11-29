@@ -14,7 +14,7 @@ export default function ProjectVisual({
   visual,
   locale,
 }: {
-  visual: Project['visual']
+  visual: NonNullable<Project['visual']>
   locale: Locale
 }) {
   const c = copy[locale].visual

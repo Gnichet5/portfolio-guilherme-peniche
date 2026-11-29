@@ -6,26 +6,26 @@ import { copy } from '@/lib/copy'
 import ProjectVisual from './ProjectVisual'
 export default function ProjectCard({
   project,
-  index,
   locale,
 }: {
   project: Project
-  index: number
   locale: Locale
 }) {
   const c = copy[locale].projects
   const href = localizedPath(locale, { kind: 'project', id: project.id })
   return (
     <article className="project-card">
-      <ProjectVisual visual={project.visual} locale={locale} />
+      {project.visual && (
+        <ProjectVisual visual={project.visual} locale={locale} />
+      )}
       <div className="project-card-body">
         <div className="project-meta">
-          <span>{project.category}</span>
-          <span>0{index + 1}</span>
+          <span>{c.kinds[project.kind]}</span>
+          {project.year && <span>{project.year}</span>}
         </div>
-        <h3>
+        <h4>
           <Link href={href}>{project.title}</Link>
-        </h3>
+        </h4>
         <p>{project.description}</p>
         <div className="project-stack">
           {project.stack.slice(0, 4).map((tech) => (
