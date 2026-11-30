@@ -14,7 +14,11 @@ export default function ProjectCard({
   const c = copy[locale].projects
   const href = localizedPath(locale, { kind: 'project', id: project.id })
   return (
-    <article className="project-card">
+    <article
+      className={
+        project.featured ? 'project-card project-card-featured' : 'project-card'
+      }
+    >
       {project.visual && (
         <ProjectVisual visual={project.visual} locale={locale} />
       )}

@@ -58,7 +58,7 @@ export default function Resume({ locale }: { locale: Locale }) {
                   </Link>
                 </h4>
                 <p className="resume-date">{projectCopy.kinds[project.kind]}</p>
-                <p>{project.description}</p>
+                <p>{project.resumeDescription ?? project.description}</p>
                 {project.githubUrl && (
                   <a className="resume-project-source" href={project.githubUrl}>
                     {project.githubUrl.replace('https://', '')}

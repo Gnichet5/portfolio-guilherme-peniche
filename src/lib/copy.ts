@@ -108,6 +108,7 @@ const pt = {
     credential: 'Ver credencial',
     evolving: 'EM EVOLUÇÃO',
     cloud: 'Infraestrutura e arquitetura em nuvem',
+    observability: 'Observabilidade e SRE',
     learning:
       'Preparação para AWS Certified Solutions Architect – Associate, com prática em redes, provisionamento e infraestrutura como código.',
     continuous: 'Aprendizado contínuo',
@@ -331,6 +332,7 @@ const en: typeof pt = {
     credential: 'Verify credential',
     evolving: 'CONTINUING DEVELOPMENT',
     cloud: 'Infrastructure and cloud architecture',
+    observability: 'Observability and SRE',
     learning:
       'I am preparing for AWS Certified Solutions Architect – Associate through hands-on work with networking, provisioning and infrastructure as code.',
     continuous: 'Always learning',

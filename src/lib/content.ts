@@ -6,6 +6,7 @@ import {
   type Project,
 } from './constants'
 import { getCaseStudies } from './case-studies'
+import { getObservabilityLab } from './observability-lab'
 import type { Locale } from './i18n'
 type ProjectTranslation = Pick<
   Project,
@@ -157,7 +158,11 @@ export function getProjectGroups(locale: Locale) {
           ...project,
           ...englishProjects[project.id],
         }))
-  const allProjects = [...getCaseStudies(locale), ...existingProjects]
+  const allProjects = [
+    getObservabilityLab(locale),
+    ...getCaseStudies(locale),
+    ...existingProjects,
+  ]
   return projectGroups.map((group) => ({
     group,
     projects: allProjects.filter((project) => project.group === group),

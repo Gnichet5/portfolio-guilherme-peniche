@@ -23,6 +23,8 @@ export interface Project {
   stack: string[]
   highlights: string[]
   year?: string
+  featured?: boolean
+  resumeDescription?: string
   githubUrl?: string
   articleUrl?: string
   context: string

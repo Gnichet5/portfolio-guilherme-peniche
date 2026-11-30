@@ -1,9 +1,12 @@
+import Link from 'next/link'
 import { profile } from '@/lib/constants'
+import { getObservabilityLab } from '@/lib/observability-lab'
 import { getSkills } from '@/lib/content'
 import { copy } from '@/lib/copy'
-import type { Locale } from '@/lib/i18n'
+import { localizedPath, type Locale } from '@/lib/i18n'
 export default function Skills({ locale }: { locale: Locale }) {
   const c = copy[locale].skills
+  const lab = getObservabilityLab(locale)
   return (
     <section id="skills" className="section-pad section-shell">
       <div className="section-heading">
@@ -29,6 +32,25 @@ export default function Skills({ locale }: { locale: Locale }) {
             </ul>
           </article>
         ))}
+      </div>
+      <div className="learning-strip lab-skills">
+        <span className="label">{copy[locale].projects.kinds.lab}</span>
+        <div>
+          <h3>{c.observability}</h3>
+          <ul className="project-stack">
+            {lab.competencies.map((skill) => (
+              <li key={skill}>
+                <span>{skill}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <Link
+          className="text-link"
+          href={localizedPath(locale, { kind: 'project', id: lab.id })}
+        >
+          {copy[locale].projects.explore} ↗
+        </Link>
       </div>
       <div className="certification-strip">
         <div className="certification-icon" aria-hidden="true">

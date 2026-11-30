@@ -4,6 +4,8 @@ import type { Project } from '@/lib/constants'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { copy } from '@/lib/copy'
 import ProjectVisual from '@/components/ui/ProjectVisual'
+import { observabilityLabId } from '@/lib/observability-lab'
+import ObservabilityLab, { ObservabilityArchitecture } from './ObservabilityLab'
 export default function ProjectPage({
   locale,
   project,
@@ -12,6 +14,7 @@ export default function ProjectPage({
   project: Project
 }) {
   const { case: c, projects } = copy[locale]
+  const isObservabilityLab = project.id === observabilityLabId
   return (
     <main id="main-content" className="case-page section-shell">
       <Link href={`${localizedPath(locale)}#projects`} className="text-link">
@@ -80,10 +83,14 @@ export default function ProjectPage({
             <h2>{c.contribution}</h2>
             <p>{project.contribution}</p>
           </section>
-          <section>
-            <h2>{c.flow}</h2>
-            <p>{project.flow}</p>
-          </section>
+          {isObservabilityLab ? (
+            <ObservabilityArchitecture locale={locale} />
+          ) : (
+            <section>
+              <h2>{c.flow}</h2>
+              <p>{project.flow}</p>
+            </section>
+          )}
           <section>
             <h2>{c.developed}</h2>
             <ul>
@@ -92,10 +99,17 @@ export default function ProjectPage({
               ))}
             </ul>
           </section>
-          <section>
-            <h2>{c.outcome}</h2>
-            <p>{project.outcome}</p>
-          </section>
+          {isObservabilityLab ? (
+            <ObservabilityLab
+              locale={locale}
+              hasRepository={Boolean(project.githubUrl)}
+            />
+          ) : (
+            <section>
+              <h2>{c.outcome}</h2>
+              <p>{project.outcome}</p>
+            </section>
+          )}
           <section>
             <h2>{c.competencies}</h2>
             <ul>
