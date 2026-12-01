@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { profile } from '@/lib/constants'
 import { localizedPath, type Locale } from '@/lib/i18n'
 import { copy } from '@/lib/copy'
+import AgenticBuild from '@/components/ui/AgenticBuild'
 export default function Hero({ locale }: { locale: Locale }) {
   const c = copy[locale].hero
   return (
@@ -49,16 +50,7 @@ export default function Hero({ locale }: { locale: Locale }) {
           <span className="board-mark">GP /</span>
           <span>{c.building}</span>
         </div>
-        <div className="orbit-art" aria-hidden="true">
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="orbit orbit-three" />
-          <div className="orbit-core">
-            gp<span>.</span>
-          </div>
-          <span className="orbit-point point-one" />
-          <span className="orbit-point point-two" />
-        </div>
+        <AgenticBuild locale={locale} />
         <div className="board-bottom">
           <div>
             <span className="board-index">{c.focus}</span>

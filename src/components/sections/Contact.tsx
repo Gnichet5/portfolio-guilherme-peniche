@@ -4,6 +4,7 @@ import { ArrowUpRight, LoaderCircle } from 'lucide-react'
 import { profile } from '@/lib/constants'
 import { copy } from '@/lib/copy'
 import type { Locale } from '@/lib/i18n'
+import Reveal from '@/components/ui/Reveal'
 export default function Contact({ locale }: { locale: Locale }) {
   const c = copy[locale].contact
   const [busy, setBusy] = useState(false)
@@ -42,33 +43,36 @@ export default function Contact({ locale }: { locale: Locale }) {
   return (
     <section id="contact" className="section-pad contact-section">
       <div className="section-shell contact-layout">
-        <div className="contact-copy">
-          <p className="eyebrow">{c.eyebrow}</p>
-          <h2>
-            {c.title[0]}
-            <br />
-            {c.title[1]}
-          </h2>
-          <p>{c.intro}</p>
-          <a className="contact-email" href={`mailto:${profile.email}`}>
-            {profile.email} <ArrowUpRight size={20} />
-          </a>
-          <div className="contact-socials">
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn ↗
+        <Reveal>
+          <div className="contact-copy">
+            <p className="eyebrow">{c.eyebrow}</p>
+            <h2>
+              {c.title[0]}
+              <br />
+              {c.title[1]}
+            </h2>
+            <p>{c.intro}</p>
+            <a className="contact-email" href={`mailto:${profile.email}`}>
+              {profile.email} <ArrowUpRight size={20} />
             </a>
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              GitHub ↗
-            </a>
+            <div className="contact-socials">
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn ↗
+              </a>
+              <a href={profile.github} target="_blank" rel="noreferrer">
+                GitHub ↗
+              </a>
+            </div>
+            <p className="contact-note">{c.location}</p>
           </div>
-          <p className="contact-note">{c.location}</p>
-        </div>
-        <form
-          onSubmit={submit}
-          className="contact-form"
-          aria-label={c.form}
-          aria-busy={busy}
-        >
+        </Reveal>
+        <Reveal delay={90}>
+          <form
+            onSubmit={submit}
+            className="contact-form"
+            aria-label={c.form}
+            aria-busy={busy}
+          >
           <div className="honeypot" aria-hidden="true">
             <label htmlFor="website">Website</label>
             <input
@@ -157,7 +161,8 @@ export default function Contact({ locale }: { locale: Locale }) {
               </p>
             )}
           </div>
-        </form>
+          </form>
+        </Reveal>
       </div>
     </section>
   )
