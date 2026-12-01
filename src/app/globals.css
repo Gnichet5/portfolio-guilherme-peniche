@@ -1943,3 +1943,641 @@ html[lang='en'] .project-visual strong {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Motion Experience — Agentic Build, Clip-path Reveal & Click Momentum
+   Uses existing design tokens and palette without altering visual identity.
+   ========================================================================== */
+
+:root {
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-momentum: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+/* 1. Agentic Build (Hero interactive simulation) */
+.agentic-build {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin: 16px 0 18px;
+  gap: 10px;
+}
+
+.agentic-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.agentic-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #cfc7df;
+  border-radius: 6px;
+  background: rgba(250, 249, 246, 0.55);
+}
+
+.agentic-tab {
+  border: 0;
+  background: transparent;
+  color: #5b5274;
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 6px 10px;
+  min-height: 28px;
+  border-radius: 4px;
+  transition:
+    background-color 0.2s var(--ease-momentum),
+    color 0.2s var(--ease-momentum),
+    transform 0.16s var(--ease-momentum);
+}
+
+.agentic-tab:hover {
+  color: var(--ink);
+  background: rgba(250, 249, 246, 0.9);
+}
+
+.agentic-tab[aria-selected='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.agentic-tab:active {
+  transform: scale(0.97);
+}
+
+.agentic-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #cfc7df;
+  border-radius: 6px;
+  background: rgba(250, 249, 246, 0.65);
+  color: #4b456b;
+  flex-shrink: 0;
+  transition:
+    background-color 0.2s var(--ease-momentum),
+    color 0.2s var(--ease-momentum),
+    border-color 0.2s var(--ease-momentum),
+    transform 0.2s var(--ease-momentum);
+}
+
+.agentic-replay:hover {
+  background: var(--paper);
+  color: var(--accent);
+  border-color: #b7aed6;
+  transform: translateY(-1px);
+}
+
+.agentic-replay:active {
+  transform: translateY(0) scale(0.94);
+}
+
+.agentic-stage {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border: 1px solid #d5cee6;
+  border-radius: 8px;
+  background:
+    radial-gradient(#c6bedb 0.75px, transparent 0.75px) 0 0 / 14px 14px,
+    rgba(250, 249, 246, 0.76);
+  padding: 12px 12px 10px;
+  gap: 8px;
+}
+
+.agentic-stage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #665a80;
+}
+
+.agentic-sim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.agentic-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: agentic-pulse 2.2s ease-in-out infinite;
+}
+
+.agentic-build[data-complete='true'] .agentic-pulse {
+  background: #697f61;
+  animation: none;
+}
+
+.agentic-build[data-in-view='false'] .agentic-pulse {
+  animation-play-state: paused;
+}
+
+.agentic-counter {
+  font-variant-numeric: tabular-nums;
+  color: #797087;
+}
+
+.agentic-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 204px;
+  animation: agentic-mode-enter 280ms var(--ease-reveal) both;
+}
+
+.ab-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.ab-zone {
+  fill: rgba(232, 230, 242, 0.42);
+  stroke: #b9b0d4;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.ab-zone-inner {
+  fill: rgba(250, 249, 246, 0.56);
+  stroke: #a59bc7;
+}
+
+.ab-zone-label {
+  font-family: monospace;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  fill: #5f5678;
+}
+
+.ab-box {
+  fill: var(--paper);
+  stroke: #cfc7df;
+  stroke-width: 1.1;
+  transition:
+    stroke 260ms var(--ease-reveal),
+    fill 260ms var(--ease-reveal);
+}
+
+.ab-node {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  transform-box: fill-box;
+  transform-origin: center;
+  cursor: pointer;
+  transition:
+    opacity 420ms var(--ease-reveal),
+    transform 460ms var(--ease-spring),
+    filter 280ms var(--ease-momentum);
+}
+
+.ab-node:focus-visible {
+  outline: none;
+}
+
+.ab-node.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ab-node.is-visible:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.ab-node.is-active .ab-box,
+.ab-node.is-inspected .ab-box {
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  fill: #fff;
+}
+
+.ab-node.is-active,
+.ab-node.is-inspected {
+  filter: drop-shadow(0 5px 12px rgba(85, 80, 219, 0.18));
+}
+
+.ab-box-ok {
+  stroke: #8eb09b;
+  fill: #f6faf7;
+}
+
+.ab-node.is-active .ab-box-ok,
+.ab-node.is-inspected .ab-box-ok {
+  stroke: #31705b;
+  fill: #f0f8f3;
+}
+
+.ab-ok-dot {
+  fill: #31705b;
+}
+
+.ab-tag {
+  font-family: monospace;
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: #6c6384;
+}
+
+.ab-tag-ok {
+  fill: #31705b;
+}
+
+.ab-title {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.ab-sub {
+  font-family: monospace;
+  font-size: 8px;
+  fill: var(--muted);
+}
+
+.ab-edge {
+  fill: none;
+  stroke: #9b91c0;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 480ms var(--ease-reveal);
+}
+
+.ab-edge.is-drawn {
+  stroke-dashoffset: 0;
+}
+
+.ab-edge-dashed {
+  stroke: #6e648f;
+  opacity: 0.85;
+}
+
+.ab-flow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 6 22;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+.ab-flow.is-flowing {
+  opacity: 0.82;
+  animation: ab-signal-flow 1.8s linear infinite;
+}
+
+.agentic-build[data-in-view='false'] .ab-flow.is-flowing {
+  animation-play-state: paused;
+}
+
+.ab-signal-metrics {
+  stroke: #4b45b4;
+}
+
+.ab-text-metrics {
+  fill: #4b45b4;
+}
+
+.ab-edge-metrics {
+  stroke: #4b45b4;
+}
+
+.ab-signal-logs {
+  stroke: #31705b;
+}
+
+.ab-text-logs {
+  fill: #31705b;
+}
+
+.ab-edge-logs {
+  stroke: #31705b;
+}
+
+.ab-signal-traces {
+  stroke: #87541f;
+}
+
+.ab-text-traces {
+  fill: #87541f;
+}
+
+.ab-edge-traces {
+  stroke: #87541f;
+}
+
+.agentic-progress {
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background: #ddd7eb;
+  overflow: hidden;
+}
+
+.agentic-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition:
+    width 460ms var(--ease-reveal),
+    background-color 300ms ease;
+}
+
+.agentic-build[data-complete='true'] .agentic-progress span {
+  background: #31705b;
+}
+
+.agentic-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  min-height: 26px;
+}
+
+.agentic-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.agentic-build[data-complete='true'] .agentic-status-dot {
+  background: #697f61;
+}
+
+.agentic-status p {
+  font-family: monospace;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #4c4660;
+}
+
+@keyframes ab-signal-flow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes agentic-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes agentic-mode-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 2. Clip-path Reveal (Progressive enhancement — visible by default in SSR) */
+.reveal {
+  will-change: auto;
+}
+
+.reveal[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(28px);
+  clip-path: inset(0 0 36% 0);
+}
+
+.reveal[data-reveal='visible'] {
+  opacity: 1;
+  transform: translateY(0);
+  clip-path: inset(0 0 0 0);
+  transition:
+    opacity 640ms var(--ease-reveal) var(--reveal-delay, 0ms),
+    transform 680ms var(--ease-reveal) var(--reveal-delay, 0ms),
+    clip-path 700ms var(--ease-reveal) var(--reveal-delay, 0ms);
+}
+
+.reveal-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.reveal-card > .project-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.reveal-card > .project-card .project-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.reveal-card > .project-card .project-links {
+  margin-top: auto;
+}
+
+.reveal-span-full {
+  grid-column: 1 / -1;
+}
+
+.reveal-strip + .reveal-strip {
+  margin-top: 15px;
+}
+
+.reveal-strip > .learning-strip {
+  margin-top: 0;
+}
+
+/* 3. Object Click Momentum (Tactile hover lift & physical click compression) */
+.button {
+  transition:
+    background-color 220ms var(--ease-momentum),
+    border-color 220ms var(--ease-momentum),
+    box-shadow 280ms var(--ease-momentum),
+    transform 300ms var(--ease-spring);
+}
+
+.button-primary:hover {
+  background: var(--accent);
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 12px 26px rgba(85, 80, 219, 0.26);
+}
+
+.button-primary:active {
+  transform: translateY(1px) scale(0.955);
+  box-shadow: 0 3px 10px rgba(85, 80, 219, 0.18);
+  transition-duration: 90ms;
+}
+
+.project-card {
+  transition:
+    transform 320ms var(--ease-spring),
+    box-shadow 300ms var(--ease-momentum),
+    border-color 240ms var(--ease-momentum);
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(85, 80, 219, 0.35);
+  box-shadow: 0 18px 38px rgba(38, 33, 52, 0.1);
+}
+
+.project-card:hover .text-link svg {
+  transform: translate(3px, -3px);
+}
+
+.project-card:active {
+  transform: translateY(-1px) scale(0.978);
+  box-shadow: 0 6px 16px rgba(38, 33, 52, 0.07);
+  transition-duration: 100ms;
+}
+
+.certification-strip,
+.research-card,
+.experiments-grid article {
+  transition:
+    transform 300ms var(--ease-spring),
+    box-shadow 280ms var(--ease-momentum),
+    border-color 240ms var(--ease-momentum);
+}
+
+.certification-strip:hover,
+.research-card:hover,
+.experiments-grid article:hover {
+  transform: translateY(-4px);
+  border-color: rgba(85, 80, 219, 0.3);
+  box-shadow: 0 14px 30px rgba(38, 33, 52, 0.08);
+}
+
+.certification-strip:active,
+.research-card:active,
+.experiments-grid article:active {
+  transform: translateY(0) scale(0.982);
+  transition-duration: 100ms;
+}
+
+.text-link,
+.nav-contact,
+.repo-link {
+  transition:
+    color 200ms var(--ease-momentum),
+    transform 260ms var(--ease-spring);
+}
+
+.text-link svg,
+.nav-contact svg {
+  transition: transform 260ms var(--ease-spring);
+}
+
+.text-link:hover svg,
+.nav-contact:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.text-link:active,
+.nav-contact:active,
+.repo-link:active {
+  transform: scale(0.955);
+  transition-duration: 90ms;
+}
+
+.language-switcher a {
+  transition:
+    background-color 200ms var(--ease-momentum),
+    color 200ms var(--ease-momentum),
+    transform 220ms var(--ease-spring);
+}
+
+.language-switcher a:active {
+  transform: scale(0.93);
+}
+
+@media (max-width: 760px) {
+  .agentic-build {
+    margin: 12px 0 14px;
+  }
+
+  .agentic-tab {
+    font-size: 9.5px;
+    padding: 6px 8px;
+    min-height: 32px;
+  }
+
+  .agentic-canvas {
+    min-height: 170px;
+  }
+
+  .agentic-status p {
+    font-size: 9.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal[data-reveal='hidden'],
+  .reveal[data-reveal='visible'] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .ab-node {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ab-edge {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .ab-flow {
+    display: none !important;
+  }
+}
+
+@media print {
+  .reveal[data-reveal='hidden'] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
