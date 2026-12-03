@@ -14,7 +14,7 @@ type CaseCopy = Pick<
   | 'competencies'
 >
 
-type CaseStudy = Pick<Project, 'id' | 'group' | 'kind' | 'stack'> &
+type CaseStudy = Pick<Project, 'id' | 'group' | 'kind' | 'stack' | 'githubUrl'> &
   Record<Locale, CaseCopy>
 
 const caseStudies: CaseStudy[] = [
@@ -22,6 +22,7 @@ const caseStudies: CaseStudy[] = [
     id: 'aws-ec2',
     group: 'cloud',
     kind: 'lab',
+    githubUrl: 'https://github.com/Gnichet5/aws-ec2-networking-lab',
     stack: [
       'AWS EC2',
       'Amazon VPC',
@@ -86,6 +87,7 @@ const caseStudies: CaseStudy[] = [
     id: 'aws-cloudformation',
     group: 'cloud',
     kind: 'lab',
+    githubUrl: 'https://github.com/Gnichet5/aws-cloudformation-iac-lab',
     stack: ['AWS CloudFormation', 'AWS EC2', 'AWS IAM', 'Amazon VPC', 'YAML'],
     pt: {
       title: 'Infraestrutura como código com AWS CloudFormation',
@@ -210,6 +212,7 @@ const caseStudies: CaseStudy[] = [
     id: 'rollback-compatibilidade',
     group: 'devops',
     kind: 'lab',
+    githubUrl: 'https://github.com/Gnichet5/deployment-rollback-lab',
     stack: ['HTTP', 'Feature flags'],
     pt: {
       title: 'Deploy, rollback e compatibilidade de dados',

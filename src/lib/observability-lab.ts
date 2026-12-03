@@ -121,6 +121,7 @@ export function getObservabilityLab(locale: Locale): Project {
     kind: 'lab',
     featured: true,
     year: '2026',
+    githubUrl: 'https://github.com/Gnichet5/devops-observability-lab',
     stack: [
       'Docker Compose',
       'Spring Boot',
