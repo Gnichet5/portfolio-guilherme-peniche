@@ -5,6 +5,7 @@ export function isLocale(value: unknown): value is Locale {
   return value === 'pt' || value === 'en'
 }
 export const projectSlugs: Record<string, Record<Locale, string>> = {
+  releasediff: { pt: 'releasediff', en: 'releasediff' },
   'observability-sre-lab': {
     pt: 'laboratorio-observabilidade-sre',
     en: 'observability-sre-lab',

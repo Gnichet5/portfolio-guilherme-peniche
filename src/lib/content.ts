@@ -7,6 +7,7 @@ import {
 } from './constants'
 import { getCaseStudies } from './case-studies'
 import { getObservabilityLab } from './observability-lab'
+import { getReleaseDiff } from './releasediff'
 import type { Locale } from './i18n'
 type ProjectTranslation = Pick<
   Project,
@@ -160,6 +161,7 @@ export function getProjectGroups(locale: Locale) {
         }))
   const allProjects = [
     getObservabilityLab(locale),
+    getReleaseDiff(locale),
     ...getCaseStudies(locale),
     ...existingProjects,
   ]

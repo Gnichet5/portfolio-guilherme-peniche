@@ -19,6 +19,11 @@ export interface Project {
   group: ProjectGroup
   kind: 'professional' | 'lab' | 'personal' | 'research' | 'challenge'
   description: string
+  tagline?: string
+  demo?: { href: string; label: string }
+  repositoryLabel?: string
+  ci?: { href: string; label: string }
+  screenshot?: string
   problem: string
   stack: string[]
   highlights: string[]

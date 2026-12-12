@@ -681,6 +681,19 @@ h2 {
 .finance-donut svg {
   transform: rotate(20deg);
 }
+.project-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The top of the capture shows the controls before the comparison results. */
+  aspect-ratio: 1280 / 405;
+  object-fit: cover;
+  object-position: top;
+}
+.project-tagline {
+  display: block;
+  margin-bottom: 8px;
+}
 .project-card-body {
   padding: 28px;
 }
@@ -724,6 +737,7 @@ h2 {
 }
 .project-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 16px;

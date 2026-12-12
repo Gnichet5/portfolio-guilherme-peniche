@@ -32,6 +32,11 @@ export default function ProjectPage({
             .join(' / ')}
         </p>
         <h1>{project.title}</h1>
+        {project.tagline && (
+          <p>
+            <strong>{project.tagline}</strong>
+          </p>
+        )}
         <p>{project.description}</p>
       </div>
       {project.visual && (
@@ -45,16 +50,37 @@ export default function ProjectPage({
               <span key={tech}>{tech}</span>
             ))}
           </div>
-          {(project.githubUrl || project.articleUrl) && (
+          {(project.demo ||
+            project.githubUrl ||
+            project.articleUrl ||
+            project.ci) && (
             <div className="case-actions">
+              {project.demo && (
+                <a href={project.demo.href} className="button button-primary">
+                  {project.demo.label} <ArrowUpRight size={16} />
+                </a>
+              )}
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}
-                  className="button button-primary"
+                  className={
+                    project.demo ? 'text-link' : 'button button-primary'
+                  }
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {c.repository} <ArrowUpRight size={16} />
+                  {project.repositoryLabel ?? c.repository}{' '}
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
+              {project.ci && (
+                <a
+                  href={project.ci.href}
+                  className="text-link"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {project.ci.label} <ArrowUpRight size={16} />
                 </a>
               )}
               {project.articleUrl && (
