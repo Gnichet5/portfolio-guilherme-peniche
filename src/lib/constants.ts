@@ -210,8 +210,10 @@ export const skillsData = [
     title: { pt: 'Cloud e automação', en: 'Cloud and automation' },
     skills: [
       'AWS EC2 / VPC',
-      'AWS IAM / Systems Manager',
+      'AWS IAM / OIDC / Systems Manager',
+      'Terraform / IaC',
       'AWS CloudFormation / YAML',
+      'GitHub Actions / CI-CD',
       'Python / Selenium',
       'Git / GitHub',
       'Docker',

@@ -10,6 +10,10 @@ export const projectSlugs: Record<string, Record<Locale, string>> = {
     pt: 'laboratorio-observabilidade-sre',
     en: 'observability-sre-lab',
   },
+  'terraform-cicd-oidc-lab': {
+    pt: 'terraform-oidc-cicd',
+    en: 'terraform-oidc-cicd',
+  },
   'aws-ec2': { pt: 'aws-ec2', en: 'aws-ec2' },
   'aws-cloudformation': { pt: 'aws-cloudformation', en: 'aws-cloudformation' },
   'automacao-relatorios-pdf': {

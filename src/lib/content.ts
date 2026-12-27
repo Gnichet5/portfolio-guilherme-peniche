@@ -8,6 +8,7 @@ import {
 import { getCaseStudies } from './case-studies'
 import { getObservabilityLab } from './observability-lab'
 import { getReleaseDiff } from './releasediff'
+import { getTerraformOidcLab } from './terraform-oidc-lab'
 import type { Locale } from './i18n'
 type ProjectTranslation = Pick<
   Project,
@@ -162,6 +163,7 @@ export function getProjectGroups(locale: Locale) {
   const allProjects = [
     getObservabilityLab(locale),
     getReleaseDiff(locale),
+    getTerraformOidcLab(locale),
     ...getCaseStudies(locale),
     ...existingProjects,
   ]
