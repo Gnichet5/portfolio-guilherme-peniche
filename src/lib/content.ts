@@ -6,6 +6,7 @@ import {
   type Project,
 } from './constants'
 import { getCaseStudies } from './case-studies'
+import { getK8sRolloutLab } from './k8s-rollout-lab'
 import { getObservabilityLab } from './observability-lab'
 import { getReleaseDiff } from './releasediff'
 import { getTerraformOidcLab } from './terraform-oidc-lab'
@@ -163,6 +164,7 @@ export function getProjectGroups(locale: Locale) {
   const allProjects = [
     getObservabilityLab(locale),
     getReleaseDiff(locale),
+    getK8sRolloutLab(locale),
     getTerraformOidcLab(locale),
     ...getCaseStudies(locale),
     ...existingProjects,

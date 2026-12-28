@@ -14,6 +14,10 @@ export const projectSlugs: Record<string, Record<Locale, string>> = {
     pt: 'terraform-oidc-cicd',
     en: 'terraform-oidc-cicd',
   },
+  'k8s-rollout-security-lab': {
+    pt: 'k8s-rollout-seguranca',
+    en: 'k8s-rollout-security',
+  },
   'aws-ec2': { pt: 'aws-ec2', en: 'aws-ec2' },
   'aws-cloudformation': { pt: 'aws-cloudformation', en: 'aws-cloudformation' },
   'automacao-relatorios-pdf': {

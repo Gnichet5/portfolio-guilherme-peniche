@@ -212,6 +212,7 @@ export const skillsData = [
       'AWS EC2 / VPC',
       'AWS IAM / OIDC / Systems Manager',
       'Terraform / IaC',
+      'Kubernetes / Kustomize / DevSecOps',
       'AWS CloudFormation / YAML',
       'GitHub Actions / CI-CD',
       'Python / Selenium',
